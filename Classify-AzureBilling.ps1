@@ -111,7 +111,7 @@ $results = foreach ($s in $subs) {
     Write-Verbose "Processing: $subName ($subId)"
 
     # Get subscription details including billing scope
-    $subUrl = "https://management.azure.com/subscriptions/$subId?api-version=$SubApiVersion"
+    $subUrl = "https://management.azure.com/subscriptions/${subId}?api-version=$SubApiVersion"
     $subObj = Invoke-AzRestJson -Url $subUrl
 
     $billingScopeId = $null
@@ -145,7 +145,7 @@ $results = foreach ($s in $subs) {
     if ($billingAccountId) {
         # Cache billing account info
         if (-not $billingAccountCache.ContainsKey($billingAccountId)) {
-            $acctUrl = "https://management.azure.com/providers/Microsoft.Billing/billingAccounts/$billingAccountId?api-version=$BillingApiVersion"
+            $acctUrl = "https://management.azure.com/providers/Microsoft.Billing/billingAccounts/${billingAccountId}?api-version=$BillingApiVersion"
             $acctObj = Invoke-AzRestJson -Url $acctUrl
             $billingAccountCache[$billingAccountId] = $acctObj
         }
